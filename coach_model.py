@@ -1,5 +1,5 @@
 """
-Michigan head-coach candidate model (revised), as of 2026-12-05.
+Michigan head-coach candidate model (revised), as of 2026-12-07.
 
 What changed from the original Gemini script:
   1. Every input comes with a source tag and an uncertainty (sd). The Monte Carlo
@@ -45,7 +45,7 @@ CANDIDATES = {
         # Power-4 record: UW 25-3 (2022-23) + Alabama 29-11 (2024-26)            [R]
         p4_w=54, p4_l=14,
         win_2026=9 / 12,                 # 9-3 regular season                   [V]
-        srs_2026=21.5, srs_sd=0.0,       # CFBD /ratings/srs 2026               [V]
+        srs_2026=21.9, srs_sd=0.0,       # CFBD /ratings/srs 2026 (12/7)               [V]
         # Lift at each FBS takeover: Fresno 2019 .333 -> .667, UW 2021 .333 -> .893,
         # Alabama 2023 .857 -> .725                                              [R]
         takeovers=[(0.333, 0.667), (0.333, 0.893), (0.857, 0.725)],
@@ -57,11 +57,11 @@ CANDIDATES = {
     ),
     "Bob Chesney": dict(
         p4_w=10, p4_l=2,                 # UCLA 2026 only (JMU = Sun Belt)       [V]
-        win_2026=10 / 12,                # 10-2, in Big Ten title game          [V]
-        srs_2026=12.3, srs_sd=0.0,       # CFBD /ratings/srs 2026               [V]
+        win_2026=10 / 13,                # 10-3 incl. Big Ten title game loss to Indiana  [CFBD]
+        srs_2026=11.6, srs_sd=0.0,       # CFBD /ratings/srs 2026 (12/7)               [V]
         # JMU 2023 .846 -> .778, UCLA 2025 .250 -> .833                          [R/V]
         takeovers=[(0.846, 0.778), (0.250, 0.833)],
-        # CFP: JMU 2025 (0-1). Sun Belt title 2025. B1G title game 2026 (pending)  [R]
+        # CFP: JMU 2025 (0-1). Sun Belt title 2025. Lost 2026 B1G title game 31-21; Sun Bowl  [R/CFBD]
         cfp_apps=1, cfp_wins=0, natl_title_games=0, p4_titles=0, g5_titles=1, p4_title_game_losses=1,
         hs_recruiting=8.0, portal=9.0, wat=2.6,                                  # [G]
         # ~11.5 salary + ~$8M departure fee (old contract; new terms not reported) [V/J]
@@ -71,11 +71,11 @@ CANDIDATES = {
         # P4: WSU 2021-23 15-16 (Pac-12) + Wake 2025-26 21-5                     [CFBD]
         p4_w=36, p4_l=21,
         win_2026=12 / 13,                # 12-1 incl. ACC title game win         [user, 12/5]
-        srs_2026=18.3, srs_sd=0.0,       # CFBD /ratings/srs 2026               [V]
+        srs_2026=16.8, srs_sd=0.0,       # CFBD /ratings/srs 2026 (12/7)               [V]
         # WSU 2020 .250 -> .535, Wake 2024 .333 -> .808                          [CFBD]
         takeovers=[(0.250, 0.535), (0.333, 0.808)],
-        # Won 2026 ACC title. CFP berth likely (was #8) but not yet announced    [user]
-        cfp_apps=0, cfp_wins=0, natl_title_games=0, p4_titles=1, g5_titles=0, p4_title_game_losses=0,
+        # Won 2026 ACC title. CFP No. 4 seed with a first-round bye (bracket 12/6)  [V]
+        cfp_apps=1, cfp_wins=0, natl_title_games=0, p4_titles=1, g5_titles=0, p4_title_game_losses=0,
         hs_recruiting=6.5, portal=9.2, wat=3.8,                                  # [G]
         cost_y1=12.0, cost_sd=3.0,       # ~7 salary + buyout unknown            [J]
     ),
@@ -83,7 +83,7 @@ CANDIDATES = {
         # Missouri 2020-26: 53-34 (2025 8-5, 2026 7-5)                           [R/V]
         p4_w=53, p4_l=34,
         win_2026=7 / 12,                 # 7-5 (4-5 SEC). Only one source        [V?]
-        srs_2026=11.7, srs_sd=0.0,       # CFBD /ratings/srs 2026               [V]
+        srs_2026=12.2, srs_sd=0.0,       # CFBD /ratings/srs 2026 (12/7)               [V]
         # App State 2018 .846 -> .923, Missouri 2019 .500 -> .609                [R]
         takeovers=[(0.846, 0.923), (0.500, 0.609)],
         # No CFP. Sun Belt title 2019. (2023 Cotton Bowl win not counted)        [R]
@@ -96,12 +96,28 @@ CANDIDATES = {
     "Will Stein": dict(
         p4_w=8, p4_l=4,                  # first-year head coach, Kentucky 2026  [V]
         win_2026=8 / 12,                 # 8-4 (5-4 SEC), bowl pending           [V]
-        srs_2026=10.3, srs_sd=0.0,       # CFBD /ratings/srs 2026               [V]
+        srs_2026=10.4, srs_sd=0.0,       # CFBD /ratings/srs 2026 (12/7)               [V]
         takeovers=[(0.417, 0.667)],      # Kentucky 2025 5-7 -> 8-4              [V]
         cfp_apps=0, cfp_wins=0, natl_title_games=0, p4_titles=0, g5_titles=0, p4_title_game_losses=0,
         hs_recruiting=6.0, portal=7.5, wat=1.5, subj_sd=1.5,                     # [J]
         # ~9 salary + buyout of 30% of remaining pay (~$29M left after extension) ~ $8.7M  [V/J]
         cost_y1=17.7, cost_sd=3.0,
+    ),
+    "Josh Heupel": dict(
+        # P4: Tennessee 2021-26 55-22 (UCF 2018-20 = AAC, not counted)          [CFBD]
+        p4_w=55, p4_l=22,
+        win_2026=10 / 12,                # 10-2 regular season                  [CFBD]
+        srs_2026=21.2, srs_sd=0.0,       # CFBD /ratings/srs 2026 (12/7)               [V]
+        # UCF 2017 1.000 -> .778, Tennessee 2020 .300 -> .714                    [CFBD]
+        takeovers=[(1.000, 0.778), (0.300, 0.714)],
+        # CFP: 2024 (0-1), 2026 No. 6 seed vs Iowa Dec 19 (unplayed).
+        # AAC title 2018 (UCF 56-41 Memphis). No SEC title-game appearance.      [CFBD/V]
+        cfp_apps=2, cfp_wins=0, natl_title_games=0, p4_titles=0, g5_titles=1, p4_title_game_losses=0,
+        # Manual-mode scores set from CFBD: classes ~91st pct, portal ~77th pct, WAT +1.6  [J]
+        hs_recruiting=8.0, portal=7.5, wat=1.6, subj_sd=1.5,
+        # ~11 salary (Tennessee pays ~9) + buyout owed to Tennessee: $8M before 12/15/2025,
+        # down $2M a year, so ~$6M now (~$4M after 12/15/2026). Reports differ    [V/J]
+        cost_y1=17.0, cost_sd=2.5,
     ),
 }
 
@@ -110,9 +126,11 @@ CANDIDATES = {
 # Chesney: signed a 6-year extension at UCLA on Dec 1, 2026.
 # Dickert: extended at Wake in Dec 2025. Michigan would be a clear step up.
 # Drinkwitz: linked to Michigan in two straight searches, coming off a 7-5 year. Michigan is a step up.
-# Stein: extended Dec 1 after his first season, and no reporting links him to Michigan.
+# Stein: extended Dec 1 after his first season. Named on ESPN's list after the Dec 6 firing.
+# Heupel: on ESPN's list. Extended through Jan 2030 (Aug 2025), in the CFP, no reported contact
+#         or interest. Michigan is a lateral-to-slight step up with a modest buyout.
 ATTAINABILITY = {"Kalen DeBoer": 0.25, "Bob Chesney": 0.20, "Jake Dickert": 0.50,
-                 "Eli Drinkwitz": 0.40, "Will Stein": 0.30}
+                 "Eli Drinkwitz": 0.40, "Will Stein": 0.30, "Josh Heupel": 0.25}
 
 # --------------------------------------------------------------------------
 # 2. METRICS, ANCHORS, WEIGHTS
