@@ -5,8 +5,8 @@ It started as a Gemini-generated script (`original_gemini.py`, kept unchanged fo
 `coach_model.py` is the rebuilt version: inputs are pulled from data where possible, and
 **quality** (how good a coach is) is modeled separately from **attainability** (whether he'd take the job).
 
-Candidates: Kalen DeBoer (Alabama), Jake Dickert (Wake Forest), Bob Chesney (UCLA),
-Eli Drinkwitz (Missouri), Will Stein (Kentucky).
+Candidates: Kalen DeBoer (Alabama), Josh Heupel (Tennessee), Jake Dickert (Wake Forest),
+Bob Chesney (UCLA), Eli Drinkwitz (Missouri), Will Stein (Kentucky).
 
 ## Quick start
 
@@ -23,24 +23,28 @@ python3 original_gemini.py      # the original script, for comparison
 allows 1,000 a month). Responses are cached in `cfbd_cache/` (gitignored). Current- and next-season
 files refresh after 12 hours.
 
-## Results (as of 2026-12-05, `--cfbd`)
+## Results (as of 2026-12-07, `--cfbd`, after the CFP bracket was set)
 
 | Coach | Quality (0-100) | 90% range | P(#1 on quality) | P(Michigan hires him)* |
 |---|---|---|---|---|
-| **Kalen DeBoer** | **70.9** | 62–79 | **97%** | 24% |
-| Jake Dickert | 51.3 | 41–61 | 1% | **28%** |
-| Bob Chesney | 51.2 | 39–63 | 2% | 10% |
-| Eli Drinkwitz | 47.0 | 37–57 | 0.2% | 15% |
-| Will Stein | 45.0 | 34–58 | 0.4% | 10% |
-| *(someone not on this list)* | | | | 13% |
+| **Kalen DeBoer** | **71.1** | 62–79 | **93%** | **24%** |
+| Josh Heupel | 60.3 | 52–68 | 5% | 18% |
+| Jake Dickert | 52.2 | 42–62 | 1% | 23% |
+| Bob Chesney | 47.9 | 36–60 | 0.6% | 6% |
+| Eli Drinkwitz | 47.3 | 37–57 | 0.2% | 12% |
+| Will Stein | 45.1 | 34–58 | 0.3% | 8% |
+| *(someone not on this list)* | | | | 10% |
 
-\* Depends on hand-set probabilities that each coach would say yes (DeBoer 25%, Chesney 20%,
-Dickert 50%, Drinkwitz 40%, Stein 30%). These are the weakest inputs in the model.
+\* Depends on hand-set probabilities that each coach would say yes (DeBoer 25%, Heupel 25%,
+Chesney 20%, Dickert 50%, Drinkwitz 40%, Stein 30%). These are the weakest inputs in the model.
 
-**Reading:** DeBoer is the best candidate under any reasonable weighting (first in 65% of
-runs even with fully random weights). Dickert and Chesney are tied for second. Dickert leads
-"who Michigan lands" only because of the higher assumed chance he'd say yes. Practical play:
-ask DeBoer first, and fall back to Dickert or Chesney.
+**Reading:** DeBoer is the best candidate under any reasonable weighting (first in 58% of
+runs even with fully random weights). Heupel is a clear second: he outscores Dickert in 88% of
+runs and Chesney, Drinkwitz and Stein in 93–97%. His case is a strong P4 record (55-22), a
+sixth-best 2026 SRS in FBS and top-10%-of-FBS recruiting; his weak spot is program lift, because he took
+over an unbeaten UCF team. Dickert stays close to DeBoer on "who Michigan lands" only because of
+the higher assumed chance he'd say yes. Practical play: ask DeBoer first, then Heupel, with
+Dickert as the most gettable fallback.
 
 ## How the model works
 
@@ -104,11 +108,13 @@ them once CFBD publishes.
 ## Known limitations
 
 - **Attainability and cost are judgment calls.** Some buyout terms (Dickert's; Chesney's and Stein's
-  after their December 2026 extensions) aren't public.
+  after their December 2026 extensions) aren't public. Reports of Heupel's buyout differ; the model
+  assumes about $6M (it drops by $2M on December 15).
 - **Chesney is underrated.** His recruiting and portal percentiles come mostly from his James Madison years
   in the Sun Belt. Counting only his UCLA data would lift him to roughly 56–57.
 - **The portal metric measures haul quality, not usage.** It doesn't track how many transfers became starters.
-- **Postseason points are entered by hand.** UCLA's Big Ten title game and the CFP bracket weren't final as of 2026-12-05.
+- **Postseason points are entered by hand.** They reflect the bracket set on 2026-12-06: Tennessee
+  (No. 6 seed) and Wake Forest (No. 4, bye) get CFP-appearance credit, but no CFP games have been played yet.
 - **2027 commitments can still flip** before February signing day.
 - **Input errors are treated as unrelated**, which slightly overstates how certain the ranking is.
 - **Not covered:** Michigan ties, compliance history and scheme fit.
